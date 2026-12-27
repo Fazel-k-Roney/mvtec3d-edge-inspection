@@ -17,3 +17,16 @@
 - Alternatives: store the full dataset on Google Drive.
 - Why: free Google Drive is 15 GB shared with Gmail/Photos; Colab has enough temporary disk.
 - How measured: n/a.
+
+## D4 — Table removal with RANSAC, 5 mm threshold
+- Decision: fit the table plane with Open3D segment_plane (ransac_n=3, 1000 iterations, distance 5 mm).
+- Alternatives: a fixed z threshold; a per-category plane fitted once.
+- Why: the table is tilted relative to the camera, so one z threshold cuts the part on one side
+  and keeps the table on the other. RANSAC fits the tilted plane.
+- How measured: visual check on 3 samples (results/figures/plane_removal.png). Known issues:
+  part points within 5 mm of the table are removed; a few isolated noise points remain.
+  Effect on scores to be measured in Phase 3.
+
+## D5 — System libraries for Open3D
+- Decision: install libusb-1.0-0, libgl1, libgomp1 with apt.
+- Why: open3d-cpu fails to import without libusb-1.0.so.0. The Dockerfile (Phase 6) needs the same packages.
