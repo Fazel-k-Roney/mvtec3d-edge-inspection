@@ -30,3 +30,15 @@
 ## D5 — System libraries for Open3D
 - Decision: install libusb-1.0-0, libgl1, libgomp1 with apt.
 - Why: open3d-cpu fails to import without libusb-1.0.so.0. The Dockerfile (Phase 6) needs the same packages.
+
+## D6 — Coreset 10 % as the first setting
+- Decision: greedy coreset with ratio 0.1 on a 128-d random projection (as in PatchCore).
+- Alternatives: 1 % or 25 %; no coreset.
+- Why: standard PatchCore setting; keeps 17,483 of ~175k patches for cable_gland.
+- How measured: results/metrics/cable_gland_rgb.json. It took 1188 s on the laptop CPU,
+  the slowest step so far. Ratio vs. accuracy vs. time is part of the Phase 4 ablation.
+
+## D7 — torch.cdist for nearest-neighbour search (no FAISS yet)
+- Decision: exact nearest neighbour with torch.cdist.
+- Alternatives: FAISS.
+- Why: fast enough for one category; one fewer dependency. Revisit for latency in Phase 5.

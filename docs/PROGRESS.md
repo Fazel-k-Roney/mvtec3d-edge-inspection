@@ -12,3 +12,9 @@
 
 ## Next
 - Phase 2: DINOv3 ViT-S/16 feature extractor, patch-feature PCA image, memory bank, first heatmaps.
+
+## Phase 2 — RGB branch (gate met, 2027-01-02)
+- DINOv3 ViT-S/16 at 448 px: 789 tokens = 1 CLS + 4 register + 784 patches (28x28x384).
+- PatchCore (3x3 aggregation, coreset 10 %, nearest neighbour, bilinear upsample + Gaussian sigma 4).
+- cable_gland RGB: I-AUROC 0.900, P-AUROC 0.976 (results/metrics/cable_gland_rgb.json).
+- Heatmaps: cut, hole, thread localized; bent barely visible in RGB (expected 3D case).

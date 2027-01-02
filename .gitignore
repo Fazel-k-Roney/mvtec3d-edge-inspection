@@ -16,3 +16,4 @@ models/
 
 # IDE settings
 .idea/
+*:Zone.Identifier
